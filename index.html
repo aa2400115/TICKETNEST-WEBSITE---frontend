@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TicketNest | Book Event Tickets</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Ticket<span>Nest</span></h2>
+        <div class="nav-links">
+            <a href="#events">Events</a>
+            <a href="#countdown">Countdown</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="home.html">My Account</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Your Ticket to Every Event</h1>
+
+        <p>
+            Concerts, football matches, theatre, comedy and festivals.
+        </p>
+
+        <a href="#events" class="hero-btn">Find Events</a>
+    </header>
+
+    <section id="countdown" class="countdown-section">
+
+        <h2>Avengers: Doomsday</h2>
+
+        <p id="releaseDate" class="section-description">
+            Loading release date...
+        </p>
+
+        <div class="countdown">
+            <div class="countdown-box">
+                <span id="days">0</span>
+                <p>Days</p>
+            </div>
+            <div class="countdown-box">
+                <span id="hours">0</span>
+                <p>Hours</p>
+            </div>
+            <div class="countdown-box">
+                <span id="minutes">0</span>
+                <p>Minutes</p>
+            </div>
+            <div class="countdown-box">
+                <span id="seconds">0</span>
+                <p>Seconds</p>
+            </div>
+        </div>
+
+        <p id="countdownMessage"></p>
+
+    </section>
+
+    <section id="events" class="trips-section">
+
+        <h2>Upcoming Events</h2>
+
+        <p class="section-description">
+            Choose an event, pick your tickets and reserve your seats.
+        </p>
+
+        <p id="lastViewed" class="section-description"></p>
+
+        <div class="filter">
+            <select id="categoryFilter">
+                <option value="">All categories</option>
+                <option value="concert">Concert</option>
+                <option value="sports">Sports</option>
+                <option value="theatre">Theatre</option>
+                <option value="comedy">Comedy</option>
+                <option value="festival">Festival</option>
+            </select>
+            <button onclick="getEvents()">View Events</button>
+            <button onclick="savePreference()">Save as my preference</button>
+        </div>
+
+        <div id="result" class="trips-container">
+
+            <p class="placeholder">
+                Loading events...
+            </p>
+
+        </div>
+
+        <div id="eventDetails"></div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 TicketNest. All rights reserved.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
