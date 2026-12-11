@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" font-family="Arial">
+  <rect width="600" height="400" fill="#f5f7fa"/>
+  <text x="300" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#16324f">Cairo Opera House - Open Air Theatre</text>
+  <rect x="180" y="50" width="240" height="45" rx="6" fill="#16324f"/>
+  <text x="300" y="78" text-anchor="middle" font-size="16" fill="white">STAGE</text>
+  <path d="M 150 120 L 450 120 L 470 190 L 130 190 Z" fill="#f4a261"/>
+  <text x="300" y="160" text-anchor="middle" font-size="16" font-weight="bold" fill="#16324f">VIP (rows 1-5)</text>
+  <path d="M 125 205 L 475 205 L 520 350 L 80 350 Z" fill="#a8dadc"/>
+  <text x="300" y="285" text-anchor="middle" font-size="16" font-weight="bold" fill="#16324f">Regular (rows 6-30)</text>
+  <text x="300" y="385" text-anchor="middle" font-size="13" fill="#555">Entrance</text>
+</svg>
