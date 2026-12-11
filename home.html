@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account | TicketNest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <div class="form-card home-card">
+    <h2 id="welcomeText">Loading...</h2>
+    <p id="roleText" class="section-description"></p>
+
+    <button onclick="window.location.href='index.html#events'">Browse Events</button>
+    <button id="adminBtn" style="display:none" onclick="window.location.href='admin.html'">Admin Dashboard</button>
+    <button id="logoutBtn" style="display:none">Logout</button>
+
+    <h3>My Reservations</h3>
+    <div id="reservations"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+  const welcomeText = document.getElementById("welcomeText");
+  const roleText = document.getElementById("roleText");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const adminBtn = document.getElementById("adminBtn");
+  const reservations = document.getElementById("reservations");
+
+  async function loadUser() {
+    try {
+      const res = await fetch(`${API}/auth/me`, {
+        method: "GET",
+        credentials: "include"
+      });
+
+      if (res.status === 401) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const data = await res.json();
+      welcomeText.textContent = "Welcome " + data.user.USERNAME;
+      roleText.textContent = data.user.EMAIL + " (" + data.user.ROLE + ")";
+      logoutBtn.style.display = "inline-block";
+
+      if (data.user.ROLE === "admin") {
+        adminBtn.style.display = "inline-block";
+      }
+
+      loadReservations();
+    } catch (err) {
+      welcomeText.textContent = "Cannot connect to server";
+    }
+  }
+
+  async function loadReservations() {
+    const res = await fetch(`${API}/reservations/me`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    const data = await res.json();
+
+    if (!data.data || data.data.length === 0) {
+      reservations.innerHTML = '<p class="placeholder">You have no reservations yet.</p>';
+      return;
+    }
+
+    reservations.innerHTML = "";
+
+    data.data.forEach(r => {
+      const div = document.createElement("div");
+      div.className = "reservation";
+      div.innerHTML = `
+        <p><strong>${esc(r.title)}</strong></p>
+        <p>${esc(r.venue)}, ${esc(r.city)} - ${esc(String(new Date(r.eventDate)).slice(0, 21))}</p>
+        <p>${esc(r.quantity)} x ${esc(r.ticketType)} - EGP ${esc(r.totalPrice)}</p>
+        <p>Reservation #${esc(r.id)} - ${esc(r.status)}</p>
+      `;
+
+      if (r.status === "confirmed") {
+        const cancelBtn = document.createElement("button");
+        cancelBtn.innerText = "Cancel";
+        cancelBtn.addEventListener("click", () => cancelReservation(r.id));
+        div.appendChild(cancelBtn);
+      }
+
+      reservations.appendChild(div);
+    });
+  }
+
+  async function cancelReservation(id) {
+    await fetch(`${API}/reservations/${id}/cancel`, {
+      method: "PUT",
+      credentials: "include"
+    });
+    loadReservations();
+  }
+
+  logoutBtn.addEventListener("click", async () => {
+    await fetch(`${API}/auth/logout`, { method: "POST", credentials: "include" });
+    window.location.href = "login.html";
+  });
+
+  loadUser();
+</script>
+</body>
+</html>
