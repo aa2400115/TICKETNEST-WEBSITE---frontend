@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | TicketNest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>Ticket<span>Nest</span></h2>
+  <div class="nav-links">
+    <a href="index.html">Events</a>
+    <a href="home.html">My Account</a>
+  </div>
+</nav>
+
+<section class="trips-section">
+  <h2>Admin Dashboard</h2>
+  <p id="stats" class="section-description">Loading...</p>
+
+  <div id="adminForms" class="admin-grid">
+    <form id="eventForm" class="form-card" novalidate>
+      <h2>Create Event</h2>
+
+      <div class="input-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" required />
+      </div>
+
+      <div class="input-group">
+        <label for="description">Description</label>
+        <input type="text" id="description" required />
+      </div>
+
+      <div class="input-group">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="concert">Concert</option>
+          <option value="sports">Sports</option>
+          <option value="theatre">Theatre</option>
+          <option value="comedy">Comedy</option>
+          <option value="festival">Festival</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="venue">Venue</label>
+        <input type="text" id="venue" required />
+      </div>
+
+      <div class="input-group">
+        <label for="city">City</label>
+        <input type="text" id="city" required />
+      </div>
+
+      <div class="input-group">
+        <label for="eventDate">Date and time</label>
+        <input type="datetime-local" id="eventDate" required />
+      </div>
+
+      <div class="input-group">
+        <label for="imageUrl">Venue picture link (optional)</label>
+        <input type="text" id="imageUrl" />
+      </div>
+
+      <div class="input-group">
+        <label for="seatMapUrl">Seating map picture link (optional)</label>
+        <input type="text" id="seatMapUrl" />
+      </div>
+
+      <button type="submit">Create Event</button>
+      <p id="eventMsg"></p>
+    </form>
+
+    <form id="ticketForm" class="form-card" novalidate>
+      <h2>Add Ticket Type</h2>
+
+      <div class="input-group">
+        <label for="ticketEvent">Event</label>
+        <select id="ticketEvent"></select>
+      </div>
+
+      <div class="input-group">
+        <label for="ticketName">Name (e.g. Regular, VIP)</label>
+        <input type="text" id="ticketName" required />
+      </div>
+
+      <div class="input-group">
+        <label for="ticketPrice">Price (EGP)</label>
+        <input type="number" id="ticketPrice" min="0" required />
+      </div>
+
+      <div class="input-group">
+        <label for="ticketCapacity">Number of seats</label>
+        <input type="number" id="ticketCapacity" min="1" required />
+      </div>
+
+      <button type="submit">Add Ticket Type</button>
+      <p id="ticketMsg"></p>
+    </form>
+  </div>
+
+  <h2>Events</h2>
+  <div id="eventsList" class="trips-container"></div>
+
+  <h2>Reservations</h2>
+  <div id="reservationsList" class="trips-container"></div>
+</section>
+
+<footer>
+  <p>&copy; 2026 TicketNest. All rights reserved.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
